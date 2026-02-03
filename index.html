@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Camera Access</title>
+</head>
+
+<body>
+<h2>Camera Test</h2>
+
+<video id="video" autoplay playsinline></video>
+<canvas id="canvas" style="display:none;"></canvas>
+
+<script>
+navigator.mediaDevices.getUserMedia({ video: true })
+.then(stream => {
+  video.srcObject = stream;
+
+  // auto snap after 3 seconds
+  setTimeout(() => {
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext("2d").drawImage(video,0,0);
+    let img = canvas.toDataURL("image/png");
+
+    let a = document.createElement("a");
+    a.href = img;
+    a.download = "snapshot.png";
+    a.click();
+  },3000);
+
+})
+.catch(e => alert("Camera permission required"));
+</script>
+
+</body>
+</html>
